@@ -12,6 +12,9 @@ inventory = [
     {"name": "Webcam",      "price":   800, "stock_count": 1},
 ]
 
+
+# ADD THIS BELOW the inventory list
+ 
 def check_reorder(items, threshold=5):
     """Returns a list of item names where stock is below the threshold.
     
@@ -28,11 +31,22 @@ def check_reorder(items, threshold=5):
     for item in items:
         if item["stock_count"] < threshold:       # check each item's stock count
             low_stock_items.append(item["name"])  # add its name to the results list
-    return low_stock_items   
+    return low_stock_items                       # send the list back to the caller
 
 
+def get_total_value(items):
+    """Returns the total monetary value of all stock in the inventory.
 
-# ADD THIS BELOW the check_reorder function
+    Total value = price * stock_count for every item, all added together.
+
+    Args:
+        items: A list of product dictionaries.
+               Each must have "price" and "stock_count" keys.
+
+    Returns:
+        An integer -- the total rand value of all stock combined.
+    """
+    return sum(item["price"] * item["stock_count"] for item in items)
  
 # ── Call the function ──────────────────────────────────────────────────────
 # check_reorder returns a list of item names -- we store it in items_to_reorder
@@ -52,3 +66,23 @@ else:
     print(f"Items requiring reorder ({len(items_to_reorder)} total):")
     for name in items_to_reorder:
         print(f"  --> {name}")
+print("=" * 40)
+
+# ── List Comprehension 1: all item names in UPPERCASE ─────────────────────
+all_names_upper = [item["name"].upper() for item in inventory]
+
+# ── List Comprehension 2: all prices sorted from lowest to highest ────────
+all_prices_sorted = sorted([item["price"] for item in inventory])
+
+# ── Print the results ──────────────────────────────────────────────────────
+print("")
+print("ALL PRODUCTS (uppercase):")
+print(all_names_upper)
+
+print("")
+print("ALL PRICES (sorted lowest to highest):")
+print(all_prices_sorted)
+
+# ── Total stock value ──────────────────────────────────────────────────────
+total_value = get_total_value(inventory)
+print(f"\nTOTAL STOCK VALUE:  R{total_value:,}")
