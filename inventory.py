@@ -29,3 +29,26 @@ def check_reorder(items, threshold=5):
         if item["stock_count"] < threshold:       # check each item's stock count
             low_stock_items.append(item["name"])  # add its name to the results list
     return low_stock_items   
+
+
+
+# ADD THIS BELOW the check_reorder function
+ 
+# ── Call the function ──────────────────────────────────────────────────────
+# check_reorder returns a list of item names -- we store it in items_to_reorder
+items_to_reorder = check_reorder(inventory)
+ 
+# ── Print the formatted report ─────────────────────────────────────────────
+# "=" * 40 repeats the "=" character 40 times -- creates a divider line
+print("=" * 40)
+print("    LOW STOCK ALERT REPORT")
+print("=" * 40)
+ 
+# Use an if/else to handle the case where nothing needs reordering
+if len(items_to_reorder) == 0:
+    print("All items are well stocked. No action required.")
+else:
+    # f-string: {len(items_to_reorder)} is replaced with the actual number
+    print(f"Items requiring reorder ({len(items_to_reorder)} total):")
+    for name in items_to_reorder:
+        print(f"  --> {name}")
